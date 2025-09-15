@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, Image, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, StatusBar } from 'react-native';
 import { fetchVideos } from '../utils/api';
 import { Video } from '../types/video';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -36,7 +36,8 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   if (showSplash) {
     return (
       <View style={styles.splash}>
-        <Text style={styles.splashText}>YT</Text>
+        <StatusBar backgroundColor="#1E3A8A" barStyle="light-content" />
+        <Text style={styles.splashText}>Y T</Text>
       </View>
     );
   }
@@ -44,6 +45,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   if (loading) {
     return (
       <View style={styles.container}>
+        <StatusBar backgroundColor="#1E3A8A" barStyle="light-content" />
         <ActivityIndicator size="large" color="#0000ff" />
       </View>
     );
@@ -69,11 +71,12 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <FlatList
-        data={videos}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-      />
+        <StatusBar backgroundColor="#1E3A8A" barStyle="light-content" />
+        <FlatList
+            data={videos}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+        />
     </View>
   );
 };

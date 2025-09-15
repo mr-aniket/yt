@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Button, StyleSheet } from 'react-native';
+import { View, Button, StyleSheet, StatusBar } from 'react-native';
 import WebView from 'react-native-webview';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
@@ -12,13 +12,14 @@ const VideoScreen: React.FC<Props> = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      <WebView
-        source={{ uri: videoUrl }}
-        style={styles.webview}
-        allowsFullscreenVideo
-        javaScriptEnabled
-        mediaPlaybackRequiresUserAction={false}
-      />
+        <StatusBar backgroundColor="#1E3A8A" barStyle="light-content" />
+        <WebView
+            source={{ uri: videoUrl }}
+            style={styles.webview}
+            allowsFullscreenVideo
+            javaScriptEnabled
+            mediaPlaybackRequiresUserAction={false}
+        />
       <Button title="Back to Home" onPress={() => navigation.goBack()} />
     </View>
   );
