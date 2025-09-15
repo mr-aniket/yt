@@ -10,13 +10,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [showSplash, setShowSplash] = useState<boolean>(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 2000);
-
     // Fetching videos
     const loadVideos = async () => {
       try {
@@ -29,18 +24,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       }
     };
     loadVideos();
-
-    return () => clearTimeout(timer);
   }, []);
-
-  if (showSplash) {
-    return (
-      <View style={styles.splash}>
-        <StatusBar backgroundColor="#1E3A8A" barStyle="light-content" />
-        <Text style={styles.splashText}>Y T</Text>
-      </View>
-    );
-  }
 
   if (loading) {
     return (
